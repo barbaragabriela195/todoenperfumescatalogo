@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TODO en perfumes — Catálogo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─── */
+:root {
+  --c-dark:   #3A3028;
+  --c-taupe:  #9B8B7E;
+  --c-sand:   #C9BDB0;
+  --c-cream:  #F2EDE8;
+  --c-light:  #FAF7F4;
+  --c-white:  #FDFBF9;
+  --c-gold:   #B8956A;
+  --r:        0px;
+  --ease:     cubic-bezier(.4,0,.2,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--c-light);
+  color:var(--c-dark);
+  font-family:'Jost',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:64px;
+  background:rgba(250,247,244,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(201,189,176,.3);
+  transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:0 2px 20px rgba(58,48,40,.08)}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:300;
+  letter-spacing:.1em;color:var(--c-dark);
+  text-decoration:none;
+}
+.nav-logo em{font-style:italic;color:var(--c-taupe)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--c-taupe);text-decoration:none;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--c-dark)}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.nav-toggle span{display:block;width:22px;height:1.5px;background:var(--c-dark);transition:all .3s}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  padding:100px 24px 60px;
+  background:var(--c-cream);
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 80%, rgba(184,149,106,.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 20%, rgba(155,139,126,.1) 0%, transparent 60%);
+}
+.hero-eyebrow{
+  font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--c-taupe);margin-bottom:20px;
+  opacity:0;animation:fadeUp .8s var(--ease) .2s forwards;
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(4rem,14vw,9rem);
+  font-weight:300;line-height:.9;
+  letter-spacing:.04em;text-transform:uppercase;
+  color:var(--c-dark);
+  opacity:0;animation:fadeUp .9s var(--ease) .4s forwards;
+}
+.hero-title em{
+  display:block;font-style:italic;
+  font-size:.36em;letter-spacing:.18em;
+  color:var(--c-taupe);margin-top:8px;
+}
+.hero-title em::before,.hero-title em::after{content:'——';margin:0 10px;opacity:.5}
+.hero-sub{
+  margin-top:28px;font-size:.8rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--c-taupe);
+  opacity:0;animation:fadeUp .8s var(--ease) .6s forwards;
+}
+.hero-cta{
+  margin-top:44px;
+  opacity:0;animation:fadeUp .8s var(--ease) .8s forwards;
+  display:flex;gap:16px;flex-wrap:wrap;justify-content:center;
+}
+.btn{
+  display:inline-block;
+  font-family:'Jost',sans-serif;font-size:.72rem;
+  letter-spacing:.2em;text-transform:uppercase;
+  padding:14px 36px;text-decoration:none;
+  transition:all .3s var(--ease);cursor:pointer;border:none;
+}
+.btn-primary{background:var(--c-dark);color:var(--c-white)}
+.btn-primary:hover{background:var(--c-taupe);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--c-dark);border:1px solid var(--c-sand)}
+.btn-outline:hover{background:var(--c-dark);color:var(--c-white);border-color:var(--c-dark);transform:translateY(-2px)}
+.hero-scroll{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--c-taupe);
+  opacity:0;animation:fadeIn 1s var(--ease) 1.2s forwards;
+}
+.scroll-line{width:1px;height:40px;background:var(--c-sand);animation:scrollPulse 2s ease-in-out infinite}
+
+/* ─── STATS STRIP ─── */
+.stats{
+  display:flex;justify-content:center;gap:0;
+  border-top:1px solid rgba(201,189,176,.4);
+  border-bottom:1px solid rgba(201,189,176,.4);
+  background:var(--c-white);
+}
+.stat{
+  flex:1;max-width:220px;
+  text-align:center;padding:28px 20px;
+  border-right:1px solid rgba(201,189,176,.4);
+}
+.stat:last-child{border-right:none}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.2rem;font-weight:300;color:var(--c-dark);
+}
+.stat-label{
+  font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--c-taupe);margin-top:4px;
+}
+
+/* ─── CATALOG SECTION ─── */
+.catalog{padding:80px 20px;max-width:1280px;margin:0 auto}
+.section-head{text-align:center;margin-bottom:48px}
+.section-head h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,5vw,3rem);font-weight:300;
+  letter-spacing:.06em;color:var(--c-dark);
+}
+.section-head p{
+  margin-top:10px;font-size:.8rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--c-taupe);
+}
+
+/* ─── FILTER BAR ─── */
+.filters{
+  display:flex;justify-content:center;gap:8px;
+  flex-wrap:wrap;margin-bottom:48px;
+}
+.filter-btn{
+  background:transparent;
+  border:1px solid var(--c-sand);
+  color:var(--c-taupe);
+  font-family:'Jost',sans-serif;font-size:.68rem;
+  letter-spacing:.18em;text-transform:uppercase;
+  padding:10px 24px;cursor:pointer;
+  transition:all .25s var(--ease);
+}
+.filter-btn:hover,.filter-btn.active{
+  background:var(--c-dark);border-color:var(--c-dark);color:var(--c-white);
+}
+
+/* ─── GRID ─── */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:24px;
+}
+
+/* ─── CARD ─── */
+.card{
+  background:var(--c-white);
+  display:flex;flex-direction:column;
+  position:relative;overflow:hidden;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+  opacity:0;transform:translateY(24px);
+}
+.card.visible{
+  opacity:1;transform:translateY(0);
+  transition:opacity .5s var(--ease),transform .5s var(--ease),box-shadow .35s var(--ease);
+}
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 60px rgba(58,48,40,.12);
+}
+.card.hidden{display:none}
+
+.card-img{
+  position:relative;overflow:hidden;
+  aspect-ratio:1/1;
+  background:var(--c-cream);
+}
+.card-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s var(--ease),filter .4s;
+  filter:saturate(.9);
+}
+.card:hover .card-img img{
+  transform:scale(1.05);
+  filter:saturate(1.1);
+}
+/* Placeholder cuando no hay imagen */
+.card-img-placeholder{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--c-cream) 0%,rgba(201,189,176,.3) 100%);
+}
+.bottle-svg{opacity:.55}
+
+.card-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(58,48,40,.55) 0%,transparent 50%);
+  opacity:0;transition:opacity .35s;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:20px;
+}
+.card:hover .card-overlay{opacity:1}
+.overlay-btn{
+  background:var(--c-white);color:var(--c-dark);
+  font-family:'Jost',sans-serif;font-size:.65rem;
+  letter-spacing:.18em;text-transform:uppercase;
+  padding:10px 24px;border:none;cursor:pointer;
+  transform:translateY(8px);
+  transition:transform .3s var(--ease) .05s,background .2s;
+}
+.card:hover .overlay-btn{transform:translateY(0)}
+.overlay-btn:hover{background:var(--c-cream)}
+
+.card-badge{
+  position:absolute;top:14px;left:14px;
+  font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
+  padding:4px 10px;background:rgba(250,247,244,.9);
+  backdrop-filter:blur(4px);
+  color:var(--c-taupe);border:1px solid rgba(201,189,176,.6);
+}
+
+.card-body{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
+.card-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;font-weight:400;
+  line-height:1.2;color:var(--c-dark);
+  letter-spacing:.02em;
+}
+.card-sub{
+  font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--c-taupe);margin-top:5px;
+}
+.card-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:auto;padding-top:16px;
+  border-top:1px solid var(--c-cream);
+}
+.card-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:300;color:var(--c-dark);
+}
+.card-price sup{
+  font-family:'Jost',sans-serif;font-size:.7rem;
+  font-weight:300;color:var(--c-taupe);
+  vertical-align:super;margin-right:2px;
+}
+.btn-card{
+  background:transparent;border:1px solid var(--c-sand);
+  color:var(--c-taupe);
+  font-family:'Jost',sans-serif;font-size:.6rem;
+  letter-spacing:.16em;text-transform:uppercase;
+  padding:8px 16px;cursor:pointer;
+  transition:all .25s;
+}
+.btn-card:hover{background:var(--c-dark);border-color:var(--c-dark);color:var(--c-white)}
+
+/* ─── ABOUT STRIP ─── */
+.about{
+  background:var(--c-dark);color:var(--c-cream);
+  padding:80px 40px;
+  display:flex;align-items:center;justify-content:center;
+  gap:80px;flex-wrap:wrap;
+  text-align:center;
+}
+.about-item{max-width:240px}
+.about-icon{
+  font-family:'Cormorant Garamond',serif;font-size:2.4rem;
+  color:var(--c-sand);margin-bottom:12px;
+}
+.about-item h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-weight:300;letter-spacing:.1em;
+  margin-bottom:8px;
+}
+.about-item p{font-size:.78rem;color:rgba(242,237,232,.7);line-height:1.7;letter-spacing:.04em}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--c-cream);
+  border-top:1px solid rgba(201,189,176,.4);
+  padding:48px 40px 32px;
+  text-align:center;
+}
+.footer-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;font-weight:300;
+  letter-spacing:.1em;color:var(--c-dark);
+}
+.footer-logo em{font-style:italic;color:var(--c-taupe)}
+.footer-sub{
+  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--c-taupe);margin-top:6px;
+}
+.footer-copy{
+  margin-top:32px;font-size:.65rem;letter-spacing:.1em;
+  color:var(--c-sand);border-top:1px solid rgba(201,189,176,.3);
+  padding-top:20px;
+}
+
+/* ─── MODAL ─── */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(58,48,40,.7);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s;
+}
+.modal-backdrop.open{opacity:1;pointer-events:all}
+.modal{
+  background:var(--c-white);max-width:460px;width:100%;
+  padding:40px;position:relative;
+  transform:translateY(20px);
+  transition:transform .3s var(--ease);
+}
+.modal-backdrop.open .modal{transform:translateY(0)}
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  background:none;border:none;cursor:pointer;
+  font-size:1.2rem;color:var(--c-taupe);
+  transition:color .2s;
+}
+.modal-close:hover{color:var(--c-dark)}
+.modal h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:400;
+  color:var(--c-dark);margin-bottom:4px;
+}
+.modal-section{
+  font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--c-taupe);margin-bottom:20px;
+}
+.modal-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.4rem;font-weight:300;color:var(--c-dark);
+  margin-bottom:24px;
+}
+.modal-price sup{font-family:'Jost',sans-serif;font-size:.9rem;color:var(--c-taupe)}
+.modal-msg{
+  font-size:.78rem;line-height:1.7;color:var(--c-taupe);
+  margin-bottom:24px;
+}
+.modal .btn-primary{width:100%;text-align:center;display:block}
+
+/* ─── ANIMS ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(.8)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .nav-links{
+    display:none;flex-direction:column;gap:0;
+    position:fixed;top:64px;left:0;right:0;
+    background:var(--c-white);
+    border-bottom:1px solid var(--c-cream);
+    padding:12px 0;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:14px 24px;border-bottom:1px solid var(--c-cream)}
+  .nav-links a:last-child{border-bottom:none}
+  .nav-toggle{display:flex}
+  .hero-title{font-size:clamp(3rem,18vw,5rem)}
+  .stats{flex-wrap:wrap}
+  .stat{min-width:50%;border-right:none;border-bottom:1px solid rgba(201,189,176,.3)}
+  .about{padding:60px 24px;gap:40px}
+  footer{padding:40px 24px 24px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+  .catalog{padding:60px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">TODO <em>en perfumes</em></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#catalogo" onclick="closeMobile()">Catálogo</a></li>
+    <li><a href="#nosotros" onclick="closeMobile()">Nosotros</a></li>
+    <li><a href="#contacto" onclick="closeMobile()">Contacto</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <p class="hero-eyebrow">Fragancias auténticas · 2025</p>
+  <h1 class="hero-title">TODO<em>en perfumes</em></h1>
+  <p class="hero-sub">Dama &nbsp;·&nbsp; Caballero &nbsp;·&nbsp; Unisex</p>
+  <div class="hero-cta">
+    <a href="#catalogo" class="btn btn-primary">Ver catálogo</a>
+    <a href="#contacto" class="btn btn-outline">Consultar</a>
+  </div>
+  <div class="hero-scroll">
+    <span>Explorar</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">12</div><div class="stat-label">Fragancias</div></div>
+  <div class="stat"><div class="stat-num">3</div><div class="stat-label">Colecciones</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Auténticas</div></div>
+  <div class="stat"><div class="stat-num">$50</div><div class="stat-label">Desde</div></div>
+</div>
+
+<!-- CATALOG -->
+<section class="catalog" id="catalogo">
+  <div class="section-head">
+    <h2>Nuestra Colección</h2>
+    <p>Selección exclusiva de fragancias</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">Todos</button>
+    <button class="filter-btn" data-filter="Dama">Dama</button>
+    <button class="filter-btn" data-filter="Caballero">Caballero</button>
+    <button class="filter-btn" data-filter="Unisex">Unisex</button>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <!-- Perfumes sin imagen real → placeholder elegante -->
+    <!-- 1 CH -->
+    <div class="card" data-section="Dama">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg class="bottle-svg" width="80" height="120" viewBox="0 0 80 120" fill="none">
+            <rect x="32" y="0" width="16" height="18" rx="3" fill="#9B8B7E"/>
+            <rect x="35" y="18" width="10" height="12" fill="#C9BDB0"/>
+            <rect x="12" y="30" width="56" height="76" rx="6" fill="none" stroke="#C9BDB0" stroke-width="1.5"/>
+            <rect x="20" y="38" width="28" height="52" rx="3" fill="rgba(201,189,176,.2)"/>
+          </svg>
+        </div>
+        <span class="card-badge">Dama</span>
+        <div class="card-overlay"><button class="overlay-btn" onclick="openModal('CH','Dama','210')">Ver detalle</button></div>
+      </div>
+      <div class="card-body">
+        <p class="card-name">CH</p>
+        <p class="card-sub">Carolina Herrera</p>
+        <div class="card-footer">
+          <p class="card-price"><sup>$</sup>210</p>
+          <button class="btn-card" onclick="openModal('CH','Dama','210')">Consultar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 Dyamante -->
+    <div class="card" data-section="Dama">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg class="bottle-svg" width="80" height="120" viewBox="0 0 80 120" fill="none">
+            <rect x="32" y="0" width="16" height="18" rx="3" fill="#9B8B7E"/>
+            <rect x="35" y="18" width="10" height="12" fill="#C9BDB0"/>
+            <ellipse cx="40" cy="82" rx="28" ry="38" fill="none" stroke="#C9BDB0" stroke-width="1.5"/>
+            <ellipse cx="40" cy="82" rx="18" ry="26" fill="rgba(201,189,176,.2)"/>
+          </svg>
+        </div>
+        <span class="card-badge">Dama</span>
+        <div class="card-overlay"><button class="overlay-btn" onclick="openModal('Dyamante Daddy Yankee','Dama','60')">Ver detalle</button></div>
+      </div>
+      <div class="card-body">
+        <p class="card-name">Dyamante Daddy Yankee</p>
+        <p class="card-sub">Dama</p>
+        <div class="card-footer">
+          <p class="card-price"><sup>$</sup>60</p>
+          <button class="btn-card" onclick="openModal('Dyamante Daddy Yankee','Dama','60')">Consultar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Flaut -->
+    <div class="card" data-section="Dama">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg class="bottle-svg" width="80" height="120" viewBox="0 0 80 120" fill="none">
+            <rect x="34" y="0" width="12" height="16" rx="2" fill="#9B8B7E"/>
+            <rect x="36" y="16" width="8" height="14" fill="#C9BDB0"/>
+            <rect x="24" y="30" width="32" height="82" rx="16" fill="none" stroke="#C9BDB0" stroke-width="1.5"/>
+            <rect x="30" y="38" width="16" height="60" rx="10" fill="rgba(201,189,176,.2)"/>
+          </svg>
+        </div>
+        <span class="card-badge">Dama</span>
+        <div class="card-overlay"><button class="overlay-btn" onclick="openModal('Flaut','Dama','50')">Ver detalle</button></div>
+      </div>
+      <div class="card-body">
+        <p class="card-name">Flaut</p>
+        <p class="card-sub">Dama</p>
+        <div class="card-footer">
+          <p class="card-price"><sup>$</sup>50</p>
+          <button class="btn-card" onclick="openModal('Flaut','Dama','50')">Consultar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Gaultier Divine -->
+    <div class="card" data-section="Dama">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg class="bottle-svg" width="80" height="120" viewBox="0 0 80 120" fill="none">
+            <rect x="32" y="0" width="16" height="18" rx="3" fill="#9B8B7E"/>
+            <rect x="35" y="18" width="10" height="12" fill="#C9BDB0"/>
+            <path d="M18 40 Q18 30 40 30 Q62 30 62 40 L58 106 Q58 112 40 112 Q22 112 22 106 Z" fill="none" stroke="#C9BDB0" stroke-width="1.5"/>
+            <path d="M26 46 Q26 38 40 38 Q54 38 54 46 L52 100 Q52 106 40 106 Q28 106 28 100 Z" fill="rgba(201,189,176,.2)"/>
+          </svg>
+        </div>
+        <span class="card-badge">Dama</span>
+        <div class="card-overlay"><button class="overlay-btn" onclick="openModal('Gaultier Divine','Dama','320')">Ver detalle</button></div>
+      </div>
+      <div class="card-body">
+        <p class="card-name">Gaultier Divine</p>
+        <p class="card-sub">Jean Paul Gaultier</p>
+        <div class="card-footer">
+          <p class="card-price"><sup>$</sup>320</p>
+          <button class="btn-card" onclick="openModal('Gaultier Divine','Dama','320')">Consultar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 Odyssey Acqua → IMAGEN REAL (placeholder hasta reemplazar) -->
+    <div class="card" data-section="Unisex">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg class="bottle-svg" width="80" height="120" viewBox="0 0 80 120" fill="none">
+            <rect x="32" y="0" width="16" height="14" rx="2" fill="#9B8B7E"/>
+            <rect x="35" y="14" width="10" height="16" fill="#C9BDB0"/>
+            <rect x="14" y="30" width="52" height="68" rx="4" fill="none" stroke="#C9BDB0" stroke-width="1.5"/>
+            <rect x="20" y="36" width="36" height="56" rx="2" fill="rgba(201,189,176,.2)"/>
+          </svg>
+        </div>
+        <span class="card-badge">Unisex</span>
+        <div class="card-overlay"><button class="overlay-btn" onclick="openModal('Odyssey Acqua','Unisex','90')">Ver detalle</button></div>
+      </div>
+      <div class="card-body">
+        <p class="card-name">Odyssey Acqua</p>
+        <p class="card-sub">Unisex</p>
+        <div class="card-footer">
+          <p class="card-price"><sup>$</sup>90</p>
+          <button class="btn-card" onclick="openModal('Odyssey Acqua','Unisex','90')">Consultar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 Odyssey Aoud -->
+    <div class="card" data-section="Unisex">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg class="bottle-svg" width="80" height="120" viewBox="0 0 80 120" fill="none">
+            <rect x="32" y="0" width="16" height="14" rx="2" fill="#9B8B7E"/>
+            <rect x="35" y="14" width="10" height="16" fill="#C9BDB0"/>
+            <rect x="14" y="30" width="52" height="68" rx="4" fill="none" stroke="#C9BDB0" stroke-width="1.5"/>
+            <rect x="20" y="36" width="36" height="56" rx="2" fill="rgba(201,189,176,.2)"/>
+          </svg>
+        </div>
+        <span class="card-badge">Unisex</span>
+        <div class="card-overlay"><button class="overlay-btn" onclick="openModal('Odyssey Aoud','Unisex','90')">Ver detalle</button></div>
+      </div>
+      <div class="card-body">
+        <p class="card-name">Odyssey Aoud</p>
+        <p class="card-sub">Unisex</p>
+        <div class="card-footer">
+          <p class="card-price"><sup>$</sup>90</p>
+          <button class="btn-card" onclick="openModal('Odyssey Aoud','Unisex','90')">Consultar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 Odyssey Artisto -->
+    <div class="card" data-section="Caballero">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg class="bottle-svg" width="80" height="120" viewBox="0 0 80 120" fill="none">
+            <rect x="32" y="0" width="16" height="14" rx="2" fill="#9B8B7E"/>
+            <rect x="35" y="14" width="10" height="16" fill="#C9BDB0"/>
+            <rect x="14" y="30" width="52" height="68" rx="4" fill="none" stroke="#C9BDB0" stroke-width="1.5"/>
+            <rect x="20" y="36" width="36" height="56" rx="2" fill="rgba(201,189,176,.2)"/>
+          </svg>
+        </div>
+        <span class="card-badge">Caballero</span>
+        <div class="card-overlay"><button class="overlay-btn" onclick="openModal('Odyssey Artisto','Caballero','90')">Ver detalle</button></div>
+      </div>
+      <div class="card-body">
+        <p class="card-name">Odyssey Artisto</p>
+        <p class="card-sub">Caballero</p>
+        <div class="card-footer">
+          <p class="card-price"><sup>$</sup>90</p>
+          <button class="btn-card" onclick="openModal('Odyssey Artisto','Caballero','90')">Consultar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 Odyssey Mega -->
+    <div class="card" data-section="Caballero">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg class="bottle-svg" width="80" height="120" viewBox="0 0 80 120" fill="none">
+            <rect x="32" y="0" width="16" height="14" rx="2" fill="#9B8B7E"/>
+            <rect x="35" y="14" width="10" height="16" fill="#C9BDB0"/>
+            <rect x="14" y="30" width="52" height="68" rx="4" fill="none" stroke="#C9BDB0" stroke-width="1.5"/>
+            <rect x="20" y="36" width="36" height="56" rx="2" fill="rgba(201,189,176,.2)"/>
+          </svg>
+        </div>
+        <span class="card-badge">Caballero</span>
+        <div class="card-overlay"><button class="overlay-btn" onclick="openModal('Odyssey Mega','Caballero','90')">Ver detalle</button></div>
+      </div>
+      <div class="card-body">
+        <p class="card-name">Odyssey Mega</p>
+        <p class="card-sub">Caballero</p>
+        <div class="card-footer">
+          <p class="card-price"><sup>$</sup>90</p>
+          <button class="btn-card" onclick="openModal('Odyssey Mega','Caballero','90')">Consultar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9 Valentino Coral Fantasy -->
+    <div class="card" data-section="Dama">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg class="bottle-svg" width="80" height="120" viewBox="0 0 80 120" fill="none">
+            <rect x="32" y="0" width="16" height="18" rx="3" fill="#9B8B7E"/>
+            <rect x="35" y="18" width="10" height="12" fill="#C9BDB0"/>
+            <rect x="12" y="30" width="56" height="76" rx="6" fill="none" stroke="#C9BDB0" stroke-width="1.5"/>
+            <rect x="20" y="38" width="28" height="52" rx="3" fill="rgba(201,189,176,.2)"/>
+          </svg>
+        </div>
+        <span class="card-badge">Dama</span>
+        <div class="card-overlay"><button class="overlay-btn" onclick="openModal('Valentino Coral Fantasy','Dama','210')">Ver detalle</button></div>
+      </div>
+      <div class="card-body">
+        <p class="card-name">Valentino Coral Fantasy</p>
+        <p class="card-sub">Valentino · Dama</p>
+        <div class="card-footer">
+          <p class="card-price"><sup>$</sup>210</p>
+          <button class="btn-card" onclick="openModal('Valentino Coral Fantasy','Dama','210')">Consultar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 Valentino Yellow Dream -->
+    <div class="card" data-section="Dama">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg class="bottle-svg" width="80" height="120" viewBox="0 0 80 120" fill="none">
+            <rect x="32" y="0" width="16" height="18" rx="3" fill="#9B8B7E"/>
+            <rect x="35" y="18" width="10" height="12" fill="#C9BDB0"/>
+            <rect x="12" y="30" width="56" height="76" rx="6" fill="none" stroke="#C9BDB0" stroke-width="1.5"/>
+            <rect x="20" y="38" width="28" height="52" rx="3" fill="rgba(201,189,176,.2)"/>
+          </svg>
+        </div>
+        <span class="card-badge">Dama</span>
+        <div class="card-overlay"><button class="overlay-btn" onclick="openModal('Valentino Yellow Dream','Dama','210')">Ver detalle</button></div>
+      </div>
+      <div class="card-body">
+        <p class="card-name">Valentino Yellow Dream</p>
+        <p class="card-sub">Valentino · Dama</p>
+        <div class="card-footer">
+          <p class="card-price"><sup>$</sup>210</p>
+          <button class="btn-card" onclick="openModal('Valentino Yellow Dream','Dama','210')">Consultar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11 Valentino The Gold -->
+    <div class="card" data-section="Dama">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg class="bottle-svg" width="80" height="120" viewBox="0 0 80 120" fill="none">
+            <rect x="32" y="0" width="16" height="18" rx="3" fill="#B8956A"/>
+            <rect x="35" y="18" width="10" height="12" fill="#C9BDB0"/>
+            <rect x="12" y="30" width="56" height="76" rx="6" fill="none" stroke="#B8956A" stroke-width="1.5"/>
+            <rect x="20" y="38" width="28" height="52" rx="3" fill="rgba(184,149,106,.15)"/>
+          </svg>
+        </div>
+        <span class="card-badge">Dama</span>
+        <div class="card-overlay"><button class="overlay-btn" onclick="openModal('Valentino The Gold','Dama','210')">Ver detalle</button></div>
+      </div>
+      <div class="card-body">
+        <p class="card-name">Valentino The Gold</p>
+        <p class="card-sub">Valentino · Dama</p>
+        <div class="card-footer">
+          <p class="card-price"><sup>$</sup>210</p>
+          <button class="btn-card" onclick="openModal('Valentino The Gold','Dama','210')">Consultar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12 Viva La Juicy -->
+    <div class="card" data-section="Dama">
+      <div class="card-img">
+        <div class="card-img-placeholder">
+          <svg class="bottle-svg" width="80" height="120" viewBox="0 0 80 120" fill="none">
+            <rect x="34" y="0" width="12" height="16" rx="2" fill="#9B8B7E"/>
+            <rect x="36" y="16" width="8" height="14" fill="#C9BDB0"/>
+            <rect x="24" y="30" width="32" height="82" rx="16" fill="none" stroke="#C9BDB0" stroke-width="1.5"/>
+            <rect x="30" y="38" width="16" height="60" rx="10" fill="rgba(201,189,176,.2)"/>
+          </svg>
+        </div>
+        <span class="card-badge">Dama</span>
+        <div class="card-overlay"><button class="overlay-btn" onclick="openModal('Viva La Juicy','Dama','100')">Ver detalle</button></div>
+      </div>
+      <div class="card-body">
+        <p class="card-name">Viva La Juicy</p>
+        <p class="card-sub">Juicy Couture · Dama</p>
+        <div class="card-footer">
+          <p class="card-price"><sup>$</sup>100</p>
+          <button class="btn-card" onclick="openModal('Viva La Juicy','Dama','100')">Consultar</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="nosotros">
+  <div class="about-item">
+    <div class="about-icon">✦</div>
+    <h3>Autenticidad</h3>
+    <p>Cada fragancia en nuestra colección es 100% original, adquirida directamente de distribuidores oficiales.</p>
+  </div>
+  <div class="about-item">
+    <div class="about-icon">◇</div>
+    <h3>Variedad</h3>
+    <p>Dama, caballero y unisex. Encontrá la fragancia que mejor expresa tu esencia.</p>
+  </div>
+  <div class="about-item">
+    <div class="about-icon">◈</div>
+    <h3>Precios accesibles</h3>
+    <p>Lujo al alcance de todos. Desde $50 hasta fragancias premium de $320.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contacto" style="background:var(--c-cream);padding:80px 20px;text-align:center">
+  <div class="section-head">
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3rem);font-weight:300;letter-spacing:.06em;color:var(--c-dark)">¿Consultás por una fragancia?</h2>
+    <p style="font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c-taupe);margin-top:10px">Respondemos a la brevedad</p>
+  </div>
+  <div style="margin-top:36px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+    <a href="https://wa.me/" class="btn btn-primary">WhatsApp</a>
+    <a href="https://instagram.com/" class="btn btn-outline">Instagram</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">TODO <em>en perfumes</em></div>
+  <p class="footer-sub">Fragancias auténticas · Precios accesibles</p>
+  <p class="footer-copy">© 2025 TODO en perfumes — Todos los derechos reservados</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal" onclick="closeOnBackdrop(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3 id="modal-name">—</h3>
+    <p class="modal-section" id="modal-sec">—</p>
+    <p class="modal-price"><sup>$</sup><span id="modal-price">—</span></p>
+    <p class="modal-msg">¿Te interesa esta fragancia? Contactanos por WhatsApp o Instagram y te respondemos a la brevedad con disponibilidad y opciones de entrega.</p>
+    <a href="https://wa.me/" class="btn btn-primary">Consultar por WhatsApp</a>
+  </div>
+</div>
+
+<script>
+/* NAV */
+const navbar = document.getElementById('navbar');
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+navToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+
+function closeMobile() { navLinks.classList.remove('open'); }
+
+/* FILTER */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.card').forEach(card => {
+      const show = f === 'all' || card.dataset.section === f;
+      card.classList.toggle('hidden', !show);
+    });
+  });
+});
+
+/* SCROLL REVEAL */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.card').forEach(card => observer.observe(card));
+
+/* MODAL */
+function openModal(name, section, price) {
+  document.getElementById('modal-name').textContent = name;
+  document.getElementById('modal-sec').textContent = section;
+  document.getElementById('modal-price').textContent = price;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeOnBackdrop(e) {
+  if (e.target === document.getElementById('modal')) closeModal();
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+</script>
+</body>
+</html>
